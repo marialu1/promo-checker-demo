@@ -1,0 +1,8 @@
+{
+  "name": "promo-checker-demo",
+  "private": true,
+  "scripts": {
+    "build": "python3 tools/build.py",
+    "test": "python3 tools/build.py --check && python3 -m unittest discover -s tests && node promo-tests.js"
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "store": "Maison Demo",
+  "mode": "over",
+  "promos": {
+    "WELCOME10": {
+      "pct": 10,
+      "status": "available",
+      "note": ""
+    },
+    "WELCOME15": {
+      "pct": 15,
+      "status": "available",
+      "note": ""
+    }
+  },
+  "countries": {
+    "WELCOME10": {
+      "PT": [
+        "EUR",
+        100
+      ],
+      "DE": [
+        "EUR",
+        100
+      ],
+      "FR": [
+        "EUR",
+        100
+      ],
+      "UK": [
+        "GBP",
+        90
+      ],
+      "US": [
+        "USD",
+        110
+      ]
+    },
+    "WELCOME15": {
+      "PT": [
+        "EUR",
+        250
+      ],
+      "DE": [
+        "EUR",
+        250
+      ],
+      "UK": [
+        "GBP",
+        220
+      ],
+      "US": [
+        "USD",
+        275
+      ]
+    }
+  },
+  "removed": {
+    "WELCOME10": [
+      "BR"
+    ],
+    "WELCOME15": [
+      "BR",
+      "FR"
+    ]
+  },
+  "excluded": {
+    "WELCOME10": {
+      "brands": [
+        "Brand Alpha",
+        "Brand Beta"
+      ],
+      "categories": [
+        "Gift cards"
+      ],
+      "merchants": [
+        "Boutique X"
+      ]
+    },
+    "WELCOME15": {
+      "brands": [
+        "Brand Alpha",
+        "Brand Beta",
+        "Brand Gamma"
+      ],
+      "categories": [
+        "Gift cards"
+      ],
+      "merchants": [
+        "Boutique X"
+      ]
+    }
+  },
+  "countryNames": {
+    "PT": "Portugal",
+    "DE": "Germany",
+    "FR": "France",
+    "UK": "United Kingdom",
+    "US": "United States",
+    "BR": "Brazil",
+    "JP": "Japan"
+  }
+}

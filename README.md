@@ -15,7 +15,9 @@ It does not stop at the first rule that fails. It checks **every** rule, then re
 ```mermaid
 flowchart LR
   A[Inputs<br/>code, country, history,<br/>channel, item, price] --> B[Evaluate every rule]
-  R[(Rules sheet<br/>one source of truth)] --> B
+  S[(rules/rules.json<br/>one source of truth)] --> V[tools/validate_rules.py<br/>tools/build.py]
+  V -->|generated config| R[(Rules in the code)]
+  R --> B
   B --> C{Any reason?}
   C -- no --> D[Applies]
   C -- yes --> E[Main reason + other reasons]
@@ -41,14 +43,23 @@ Every reason carries three things: a plain sentence for the customer, the next s
 ## Structure
 ```text
 promo-checker-demo/
-├── index.html        the demo: one file, no network requests
-├── promo-logic.js    the rules as one pure function: diagnose(input, config)
-├── promo-tests.js    17 checks
+├── rules/rules.json          the rules sheet: the only place rules are edited
+├── tools/validate_rules.py   Python: checks the sheet before it reaches the code
+├── tools/build.py            Python: writes the sheet into the code (--check for CI)
+├── promo-logic.js            one pure function: diagnose(input, config)
+├── index.html                the demo: one file, no network requests
+├── promo-tests.js            17 behaviour checks (Node)
+├── tests/test_rules.py       8 checks on the sheet and the build (Python)
 └── docs/preview.png
 ```
 
+## Why Python and JavaScript
+The agent-facing page has to run anywhere with no server, so it is plain JavaScript. The rules change often and a wrong rule gives agents a wrong answer, so they live in one JSON sheet that Python validates and writes into the page. If the sheet and the code ever differ, the build check fails.
+
+Things the validator catches: a country that is both active and removed, a 15% minimum that is easier than the 10% one, an exclusion missing from the bigger discount, a country with no display name, a zero or negative minimum.
+
 ## Quality
-Run `node promo-tests.js` (17 checks, all pass).
+Run `npm test`: sheet validation, code in sync with the sheet, 8 Python checks and 17 behaviour checks, all passing.
 - **Boundaries:** "over the minimum" means strictly over. Exactly at the minimum fails, one cent more passes.
 - **Complete:** a test fails if any reason is missing its sentence, next step or source.
 - **All reasons reported:** a case with several problems lists all of them.
@@ -57,3 +68,9 @@ Run `node promo-tests.js` (17 checks, all pass).
 - Demo rules only, invented for this repository.
 - The "manager switch" is an idea, saved in the browser only. A real one needs shared storage and access control.
 - A short pilot, not a production tool.
+
+## Part of a set
+Three small tools built around the same idea, answers people can trust, with the source shown: [Apolo](https://github.com/marialu1/apolo) (decision guide), [Promo Checker](https://github.com/marialu1/promo-checker-demo) and [Reader](https://github.com/marialu1/reader-demo) (read-only side panel). More at [dominatedbycline.github.io](https://dominatedbycline.github.io) · [LinkedIn](https://www.linkedin.com/in/marialuismartins).
+
+## License
+MIT, see [LICENSE](LICENSE).
