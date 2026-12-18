@@ -45,7 +45,7 @@ Every reason carries three things: a plain sentence for the customer, the next s
 promo-checker-demo/
 ├── rules/rules.json          the rules sheet: the only place rules are edited
 ├── tools/validate_rules.py   Python: checks the sheet before it reaches the code
-├── tools/build.py            Python: writes the sheet into the code (--check for CI)
+├── tools/build.py            Python: writes the sheet into the code (--check verifies it is in sync)
 ├── promo-logic.js            one pure function: diagnose(input, config)
 ├── index.html                the demo: one file, no network requests
 ├── promo-tests.js            17 behaviour checks (Node)
